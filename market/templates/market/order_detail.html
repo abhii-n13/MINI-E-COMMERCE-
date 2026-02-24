@@ -1,0 +1,41 @@
+{% extends "market/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+  <h2 class="mb-3">Order #{{ order.id }}</h2>
+
+  <p><strong>Placed on:</strong> {{ order.created_at|date:"M d, Y - h:i A" }}</p>
+  <p><strong>Delivery Address:</strong><br>{{ order.address }}</p>
+
+  <hr>
+
+  <h3>Order Items</h3>
+
+  {% for item in order.items.all %}
+  <div class="card mb-3 p-3 d-flex flex-row align-items-center">
+
+      <img src="{{ item.product.image.url }}" 
+           style="width:100px;height:100px;object-fit:cover;border-radius:8px;">
+
+      <div class="ms-3">
+        <h5>{{ item.product.name }}</h5>
+        <p>Price: ₹{{ item.price }}</p>
+        <p>Quantity: {{ item.quantity }}</p>
+        <p><strong>Total: ₹{{ item.total_price }}</strong></p>
+      </div>
+
+  </div>
+  {% endfor %}
+
+  <hr>
+
+  <h3 class="text-success">Order Total: ₹{{ order.total_amount }}</h3>
+
+  <a href="{% url 'my_orders' %}" class="btn btn-primary mt-3">Back to My Orders</a>
+
+</div>
+
+{% endblock %}

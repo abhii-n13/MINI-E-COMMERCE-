@@ -1,0 +1,94 @@
+{% extends "market/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <h2 class="mb-4 text-center">My Orders</h2>
+
+  {% if orders %}
+    <div class="row">
+      {% for order in orders %}
+      <div class="col-12 mb-4">
+        
+        <a href="{% url 'order_detail' order.id %}" class="text-decoration-none text-dark">
+
+          <div class="card shadow-sm p-3 order-card">
+
+            <!-- PRODUCT IMAGE + MAIN DETAIL -->
+            <div class="d-flex flex-column flex-md-row align-items-center">
+
+              <!-- Image -->
+              <div class="order-image-container mb-3 mb-md-0">
+                <img src="{{ order.items.first.product.image.url }}" 
+                     class="order-image" alt="Product Image">
+              </div>
+
+              <!-- Details -->
+              <div class="ms-md-3 w-100">
+                <h5 class="fw-bold">Order #{{ order.id }}</h5>
+
+                <p class="mb-1 text-muted">
+                  {{ order.created_at|date:"M d, Y - h:i A" }}
+                </p>
+
+                <p class="mb-1">
+                  <strong>Total Items:</strong> {{ order.items.count }}
+                </p>
+
+                <p class="mb-1">
+                  <strong>Delivery Address:</strong><br>
+                  {{ order.address }}
+                </p>
+
+                <h5 class="text-success mt-2">
+                  Total: ₹{{ order.total_amount }}
+                </h5>
+              </div>
+
+            </div>
+
+          </div>
+        </a>
+
+      </div>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <div class="alert alert-info text-center">You haven't placed any orders yet.</div>
+  {% endif %}
+</div>
+
+<style>
+  .order-image-container {
+    width: 140px;
+    height: 140px;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .order-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .order-card {
+    border-radius: 12px;
+    transition: transform 0.2s;
+  }
+
+  .order-card:hover {
+    transform: scale(1.01);
+  }
+
+  @media (max-width: 768px) {
+    .order-image-container {
+      width: 110px;
+      height: 110px;
+    }
+  }
+</style>
+
+{% endblock %}

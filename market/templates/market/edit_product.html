@@ -1,0 +1,36 @@
+{% extends "market/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+.form-box {
+    background: white;
+    padding: 25px;
+    max-width: 550px;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 3px 13px rgba(0,0,0,0.08);
+}
+
+button {
+    padding: 12px;
+    width: 100%;
+    margin-top: 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+</style>
+
+<h2>Edit Product</h2>
+
+<form method="POST" enctype="multipart/form-data" class="form-box">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Update Product</button>
+</form>
+
+{% endblock %}

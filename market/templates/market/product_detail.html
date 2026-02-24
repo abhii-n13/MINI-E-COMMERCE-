@@ -1,0 +1,118 @@
+{% extends "market/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .product-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+    }
+
+    .product-image {
+        flex: 1 1 350px;
+        text-align: center;
+    }
+
+    .product-image img {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .product-info {
+        flex: 1 1 350px;
+    }
+
+    .product-info h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .product-info p {
+        margin: 8px 0;
+        font-size: 16px;
+        color: #555;
+    }
+
+    .qty-box {
+        width: 80px;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .btn-primary {
+        padding: 10px 18px;
+        margin-top: 12px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .btn-primary:hover {
+        background: #005bd1;
+    }
+
+    .owner-buttons a {
+        display: inline-block;
+        margin-right: 12px;
+        background: #ff9800;
+        padding: 8px 14px;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    .owner-buttons a:last-child {
+        background: #d9534f;
+    }
+
+    .owner-buttons a:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<div class="product-wrapper">
+
+    <div class="product-image">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    </div>
+
+    <div class="product-info">
+        <h2>{{ product.name }}</h2>
+
+        <p><strong>Price:</strong> ₹{{ product.price }}</p>
+        <p><strong>Description:</strong> {{ product.description }}</p>
+        <p><strong>Seller:</strong> {{ product.owner.username }}</p>
+
+        <form action="{% url 'add_to_cart' product.id %}" method="POST">
+            {% csrf_token %}
+            <label><strong>Quantity:</strong></label>
+            <input type="number" name="quantity" value="1" min="1" class="qty-box">
+            <br>
+            <button type="submit" class="btn-primary">Add to Cart</button>
+        </form>
+
+        {% if user == product.owner %}
+        <div class="owner-buttons" style="margin-top:20px;">
+            <a href="{% url 'edit_product' product.id %}">Edit</a>
+            <a href="{% url 'delete_product' product.id %}">Delete</a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

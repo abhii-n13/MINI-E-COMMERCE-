@@ -1,0 +1,120 @@
+{% extends "market/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+.cart-wrapper {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th, .cart-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-product img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.update-btn, .remove-btn, .clear-btn {
+    padding: 6px 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remove-btn { background: #d9534f; }
+.clear-btn { background: #555; margin-top: 15px; }
+
+.checkout-btn {
+    display: inline-block;
+    background: #28a745;
+    padding: 12px 20px;
+    color: white;
+    border-radius: 8px;
+    margin-top: 25px;
+    text-decoration: none;
+}
+</style>
+
+<h2>Your Cart</h2>
+
+{% if cart_items %}
+<div class="cart-wrapper">
+
+<table class="cart-table">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th></th>
+    </tr>
+
+    {% for item in cart_items %}
+    <tr>
+        <td>
+            <div class="cart-product">
+                <img src="{{ item.product.image.url }}">
+                <a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a>
+            </div>
+        </td>
+
+        <td>₹{{ item.price }}</td>
+
+        <td>
+            <form action="{% url 'update_cart' item.product.id %}" method="post">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" style="width:65px; padding:5px;">
+                <button class="update-btn" type="submit">Update</button>
+            </form>
+        </td>
+
+        <td>₹{{ item.total_price }}</td>
+
+        <td>
+            <form action="{% url 'remove_from_cart' item.product.id %}" method="post">
+                {% csrf_token %}
+                <button class="remove-btn" type="submit">Remove</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3 style="margin-top:20px;">Cart Total: ₹{{ cart_total }}</h3>
+
+<form action="{% url 'clear_cart' %}" method="post">
+    {% csrf_token %}
+    <button class="clear-btn" type="submit">Clear Cart</button>
+</form>
+
+<a href="{% url 'checkout' %}" class="checkout-btn">Proceed to Checkout</a>
+
+</div>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}

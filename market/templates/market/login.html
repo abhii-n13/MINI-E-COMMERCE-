@@ -1,0 +1,57 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'market/CSS/style.css' %}">
+
+<style>
+    .form-container {
+        width: 380px;
+        margin: 60px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .form-container input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .form-container button {
+        width: 95%;
+        padding: 10px;
+        border: none;
+        background: #007bff;
+        color: white;
+        border-radius: 6px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    .form-container button:hover {
+        background: #005bd1;
+    }
+
+    .form-container a {
+        color: #007bff;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Enter username">
+        <input type="password" name="password" placeholder="Enter password">
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p style="margin-top:10px;">Don't have an account?
+        <a href="{% url 'register' %}">Register</a>
+    </p>
+</div>

@@ -1,0 +1,51 @@
+{% extends "market/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .success-box {
+        max-width: 550px;
+        margin: 60px auto;
+        text-align: center;
+        padding: 35px;
+        background: #e8fff0;
+        border-left: 6px solid #28a745;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    .success-box h2 {
+        color: #28a745;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .success-box p {
+        color: #444;
+        font-size: 16px;
+    }
+
+    .btn-orders {
+        margin-top: 20px;
+        display: inline-block;
+        padding: 10px 16px;
+        background: #007bff;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-orders:hover {
+        background: #005bd1;
+    }
+</style>
+
+<div class="success-box">
+    <h2>Thank you!</h2>
+    <p>Your order was placed successfully.</p>
+
+    <a href="{% url 'my_orders' %}" class="btn-orders">View My Orders</a>
+</div>
+
+{% endblock %}

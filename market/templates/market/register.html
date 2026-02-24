@@ -1,0 +1,46 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'market/CSS/style.css' %}">
+
+<style>
+    .form-container {
+        width: 380px;
+        margin: 60px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .form-container form p {
+        text-align: left;
+        width: 90%;
+        margin: auto;
+    }
+
+    .form-container button {
+        width: 95%;
+        padding: 10px;
+        border: none;
+        background: #28a745;
+        color: white;
+        border-radius: 6px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    .form-container button:hover {
+        background: #1f8a37;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Create Account</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Register</button>
+    </form>
+</div>
